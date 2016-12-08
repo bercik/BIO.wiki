@@ -6,9 +6,11 @@ Our goal would be to create tcp module, that will allow us to listen for incomin
 
 * TCP_LISTEN(port) - listens for connections on given port. Returns connection id
 * TCP_CONNECT(ip_address, port) - tries to connect with machine with given ip address on given port. Returns connection id
-* TCP_CLOSE(conn) - closes connection
-* TCP_SEND(conn, value) - sends value (can be: int, float, string and bool)
-* TCP_RECV_INT(conn) - returns received int value
-* TCP_RECV_FLOAT(conn) - returns received float value
-* TCP_RECV_STRING(conn) - returns received string value
-* TCP_RECV_BOOL(conn) - returns received bool value
+* TCP_CLOSE(conn_id) - closes connection with given connection id
+* TCP_SEND(conn_id, value) - sends value (can be: int, float, string and bool)
+* TCP_RECV_INT(conn_id) - returns received int value
+* TCP_RECV_FLOAT(conn_id) - returns received float value
+* TCP_RECV_STRING(conn_id) - returns received string value
+* TCP_RECV_BOOL(conn_id) - returns received bool value
+
+Connection id is value that identifies connection (could be int or struct, we will discover this later).
