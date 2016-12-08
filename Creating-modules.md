@@ -7,7 +7,7 @@ Our goal would be to create tcp module, that will allow us to listen for incomin
 * TCP_LISTEN(port) - listens for connections on given port. Returns connection id
 * TCP_CONNECT(ip_address, port) - tries to connect with machine with given ip address on given port. Returns connection id
 * TCP_CLOSE(conn_id) - closes connection with given connection id
-* TCP_SEND(conn_id, value) - sends value (can be: int, float, string and bool)
+* TCP_SEND(conn_id, value+) - sends one or more values (can be: int, float, string and bool)
 * TCP_RECV_INT(conn_id) - returns received int value
 * TCP_RECV_FLOAT(conn_id) - returns received float value
 * TCP_RECV_STRING(conn_id) - returns received string value
