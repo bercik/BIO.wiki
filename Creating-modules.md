@@ -20,6 +20,8 @@ First thing we need to do is to define this functions in xml file. Our module na
 
 Structure of this file is like this ([] - means optional, {} - means zero or more occurrences):
 ```
+<?xml version="1.0" encoding="UTF-8"?>
+
 <functions>
   {<function>
     <name>FUN_NAME</name>
@@ -48,5 +50,90 @@ Few important things to notice here:
 
 So with this knowledge we can create `tcp.xml` file. It should look like this:
 ```
+<?xml version="1.0" encoding="UTF-8"?>
 
+<functions>
+    
+    <function>
+        <name>TCP_LISTEN</name>
+        <params>
+            <param>
+                all
+            </param>
+        </params>
+    </function>
+    
+    <function>
+        <name>TCP_CONNECT</name>
+        <params>
+            <param>
+                all
+            </param>
+            <param>
+                all
+            </param>
+        </params>
+    </function>
+    
+    <function>
+        <name>TCP_CLOSE</name>
+        <params>
+            <param>
+                all
+            </param>
+        </params>
+    </function>
+    
+    <function>
+        <name>TCP_SEND</name>
+        <params>
+            <param>
+                all
+            </param>
+            <param>
+                all
+            </param>
+            <param repeat="true">
+                all
+            </param>
+        </params>
+    </function>
+    
+    <function>
+        <name>TCP_RECV_INT</name>
+        <params>
+            <param>
+                all
+            </param>
+        </params>
+    </function>
+    
+    <function>
+        <name>TCP_RECV_FLOAT</name>
+        <params>
+            <param>
+                all
+            </param>
+        </params>
+    </function>
+    
+    <function>
+        <name>TCP_RECV_STRING</name>
+        <params>
+            <param>
+                all
+            </param>
+        </params>
+    </function>
+    
+    <function>
+        <name>TCP_RECV_BOOL</name>
+        <params>
+            <param>
+                all
+            </param>
+        </params>
+    </function>
+    
+</functions>
 ```
