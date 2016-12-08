@@ -3,7 +3,7 @@ In this page we will learn how to create your own module for BIO language. We wi
 
 # Quick guide
 1. Create `module_name.xml (tcp.xml)` file inside compiler `/pl/rcebula/res` package with all functions and events definitions.
-2. Create `ModuleNameModule (TcpModule)` class that extends `Module` class. Put it in interpreter `/pl/rcebula/module/modules` package. Implement all required methods. Use `putFunction` and `putEvent` functions to help yourself.
+2. Create `ModuleNameModule (TcpModule)` class that extends `Module` class. Put it in interpreter `/pl/rcebula/module/modules` package. Implement all required methods.
 3. Register this module inside `/pl/rcebula/module/BuiltinFunctions` class. Go to line 60 in this class and add this line: `putModule(new TcpModule())`.
 4. Go back to your module class and create private inner class for every function that you define. This classes must implement `IFunction` interface. So for example for function `TCP_LISTEN` create class like that:
 `private class TcpListenFunction implements IFunction`.
