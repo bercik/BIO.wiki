@@ -4,7 +4,7 @@ In this page we will learn how to create your own module for BIO language. We wi
 # Quick guide
 1. Create `module_name.xml (tcp.xml)` file inside compiler `/pl/rcebula/res` package with all functions and events definitions.
 2. Create `ModuleNameModule (TcpModule)` class that extends `Module` class. Put it in interpreter `/pl/rcebula/module/modules` package. Implement all required methods.
-3. Register this module inside `/pl/rcebula/module/BuiltinFunctions` class. Go to line 60 in this class and add this line: `putModule(new TcpModule())`.
+3. Register this module inside `/pl/rcebula/module/BuiltinFunctions` class. Go to line 60 in this class and add this line: `putModule(new ModuleNameModule()) (putModule(new TcpModule()))`.
 4. Go back to your module class and create private inner class for every function that you define. This classes must implement `IFunction` interface. So for example for function `TCP_LISTEN` create class like that:
 `private class TcpListenFunction implements IFunction`.
 5. Implement function behavior inside `call` Override function. Use classes from `/pl/rcebula/module/utils` package like: `TypeChecker`, `Collections`, `ErrorCodes` and more.
@@ -206,3 +206,4 @@ public String getName()
     return "TCP_LISTEN";
 }
 ```
+For `call` function we will implement exact behavior of our function. This function take as parameters list of passed parameters, interpreter instance and current call frame instance. Check if given parameters types are proper with `TypeChecker` class (or other classes inside `/utils/type_checker` package). If your function returns new type of error add it to `/utils/error_codes/ErrorCodes` enum and also create helper static function for constructing this errors in `/utils/error_codes/ErrorConstruct`.
