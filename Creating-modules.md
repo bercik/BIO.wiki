@@ -137,3 +137,60 @@ So with this knowledge we can create `tcp.xml` file. It should look like this:
     
 </functions>
 ```
+And that's all on compiler side. Now we will create actual implementation of this functions on interpreter side and write documentation for them.
+
+# Module and function implementation
+First thing we need to do at interpreter side is to create new class that would extend `Module` abstract class. This class contains two helpful methods: `putFunction` and `putEvent`. We will create our class inside `/pl/rcebula/module/modules` package and named it `TcpModule`. We will also implement all unimplemented methods (that is `getName` and `createFunctionsAndEvents`). After this our class should look like this:
+```
+public class TcpModule extends Module
+{
+    @Override
+    public String getName()
+    {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    @Override
+    public void createFunctionsAndEvents()
+    {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+}
+```
+Now we need to fill functions body. Function getName should return string with module name, same as the xml file name (without .xml extension). So in our case that would be:
+```
+@Override
+public String getName()
+{
+    return "tcp";
+}
+```
+For now we will leave `createFunctionsAndEvents` function as it is and go to `/pl/rcebula/module/BuiltinFunctions.java` class. Here we need to register our newly created module. To do that go to line 60, and add below comment saying `ADD YOUR MODULE HERE` this line:
+```
+putModule(new TcpModule());
+```
+Now return to our TcpModule class. We will declare first function: `TCP_LISTEN`. To do this we will create private inner class named `TcpListenFunction` that will implement `IFunction` interface. It will look like this:
+```
+private class TcpListenFunction implements IFunction
+{
+    @Override
+    public String getName()
+    {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    @Override
+    public Data call(List<Data> params, CallFrame currentFrame, Interpreter interpreter)
+    {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+}
+```
+Again we need to fill functions body. For `getName` function we will do same here as for module `getName` function:
+```
+@Override
+public String getName()
+{
+    return "TCP_LISTEN";
+}
+```
