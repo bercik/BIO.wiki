@@ -26,7 +26,7 @@ Structure of this file is like this ([] - means optional, {} - means zero or mor
     [<alias>FUN_NAME_ALIAS</alias>]
     <params>
       {<param [repeat="true/false"] [optional="true/false"]>
-        ALL/ID/CALL
+        all/id/call
       </param>}
     </params>
   </function>}
@@ -35,12 +35,18 @@ Structure of this file is like this ([] - means optional, {} - means zero or mor
     <name>EVENT_NAME</name>
     <params>
       {<param>
-        ALL
+        all
       </param>}
     </params>
   </event>}
 </functions>
 ```
 Few important things to notice here:
+
 1. tag param inside tag function can take one of two optional attributes, but not two at same time. This is repeat attribute which tells that this parameter can be repeated, and optional attribute which tells that this parameter can occur zero or one time.
 2. tag param can take three values: all, id and call. This informs compiler of what type should be this parameter. All means that this can be anything. Id means that this must be identifier (like x or vec.x). Call is used for special builtin functions and means that this parameter must be function call.
+
+So with this knowledge we can create `tcp.xml` file. It should look like this:
+```
+
+```
