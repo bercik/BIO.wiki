@@ -14,3 +14,30 @@ Our goal would be to create tcp module, that will allow us to listen for incomin
 * TCP_RECV_BOOL(conn_id) - returns received bool value
 
 Connection id is value that identifies connection (could be int or struct, we will discover this later).
+
+# Creating functions definitions in xml file
+First thing we need to do is to define this functions in xml file. Our module name is `tcp` so our xml file would be `tcp.xml`. We will create it in compiler inside `/pl/rcebula/res` package. You can see there other modules definitions like math.xml or basic.xml.
+
+Structure of this file is like this ([] - means optional, {} - means zero or more occurrences):
+```
+<functions>
+  {<function>
+    <name>FUN_NAME</name>
+    [<alias>FUN_NAME_ALIAS</alias>]
+    <params>
+      {<param [repeat="true/false"] [optional="true/false"]>
+        ALL/ID/CALL
+      </param>}
+    </params>
+  </function>}
+
+  {<event>
+    <name>EVENT_NAME</name>
+    <params>
+      {<param [repeat="true/false"] [optional="true/false"]>
+        ALL/ID/CALL
+      </param>}
+    </params>
+  </event>}
+</functions>
+```
