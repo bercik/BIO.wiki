@@ -1,7 +1,19 @@
 # Overview
 In this page we will learn how to create your own module for BIO language. We will talk about built-in module, that is one implemented in BIO interpreter.
 
-# Goals
+# Quick guide
+1. Create `module_name.xml (tcp.xml)` file inside compiler `/pl/rcebula/res` package with all functions and events definitions.
+2. Create `ModuleNameModule (TcpModule)` class that extends `Module` class. Put it in interpreter `/pl/rcebula/module/modules` package. Implement all required methods. Use `putFunction` and `putEvent` functions to help yourself.
+3. Register this module inside `/pl/rcebula/module/BuiltinFunctions` class. Go to line 60 in this class and add this line: `putModule(new TcpModule())`.
+4. Go back to your module class and create private inner class for every function that you define. This classes must implement `IFunction` interface. So for example for function `TCP_LISTEN` create class like that:
+`private class TcpListenFunction implements IFunction`.
+5. Implement function behavior inside `call` Override function. Use classes from `/pl/rcebula/module/utils` package like: `TypeChecker`, `Collections`, `ErrorCodes` and more.
+6. Register newly created function class inside module Override function `createFunctionsAndEvents`. Do it using `putFunction` function. For example: `putFunction(new TcpListenFunction())`.
+7. [optional] Create documentation file for this module. Create file `module_name.bd (tcp.bd)` in `/doc/modules` catalog (assuming root is in the top catalog of BIO project). After that run `./biodoc.py` script and if you want to update documentation on website also `./scp_doc_to_pi.sh` from parent catalog.
+8. [optional] Write tests for this module. Go to `/tests` catalog and create file `module_name.biot` with proper tests.
+
+# Detailed explenaition
+## Goals
 Our goal would be to create tcp module, that will allow us to listen for incoming connections on some port, connect to another computer with given ip address and port and send and receive data. We will define this functions to achieve this:
 
 * TCP_LISTEN(port) - listens for connections on given port. Returns connection id
@@ -15,7 +27,7 @@ Our goal would be to create tcp module, that will allow us to listen for incomin
 
 Connection id is value that identifies connection (could be int or struct, we will discover this later).
 
-# Creating functions definitions in xml file
+## Creating functions definitions in xml file
 First thing we need to do is to define this functions in xml file. Our module name is `tcp` so our xml file would be `tcp.xml`. We will create it in compiler inside `/pl/rcebula/res` package. You can see there other modules definitions like math.xml or basic.xml.
 
 Structure of this file is like this ([] - means optional, {} - means zero or more occurrences):
@@ -139,7 +151,7 @@ So with this knowledge we can create `tcp.xml` file. It should look like this:
 ```
 And that's all on compiler side. Now we will create actual implementation of this functions on interpreter side and write documentation for them.
 
-# Module and function implementation
+## Module and function implementation
 First thing we need to do at interpreter side is to create new class that would extend `Module` abstract class. This class contains two helpful methods: `putFunction` and `putEvent`. We will create our class inside `/pl/rcebula/module/modules` package and named it `TcpModule`. We will also implement all unimplemented methods (that is `getName` and `createFunctionsAndEvents`). After this our class should look like this:
 ```
 public class TcpModule extends Module
@@ -165,7 +177,7 @@ public String getName()
     return "tcp";
 }
 ```
-For now we will leave `createFunctionsAndEvents` function as it is and go to `/pl/rcebula/module/BuiltinFunctions.java` class. Here we need to register our newly created module. To do that go to line 60, and add below comment saying `ADD YOUR MODULE HERE` this line:
+For now we will leave `createFunctionsAndEvents` function as it is and go to `/pl/rcebula/module/BuiltinFunctions` class. Here we need to register our newly created module. To do that go to line 60, and add below comment saying `ADD YOUR MODULE HERE` this line:
 ```
 putModule(new TcpModule());
 ```
