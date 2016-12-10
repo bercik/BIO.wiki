@@ -259,3 +259,17 @@ Data connectionId = Data.createIntData(addSocket(socket));
 // zwróc connection id
 return connectionId;
 ```
+Second thing is that this method can return new type of error: TCP_CONNECTION_ERROR. To create new error go to `/utils/error_codes/ErrorCodes` and add your new error to the enum values list: 
+```TCP_CONNECTION_ERROR(100);```
+Optional modules errors should start from 100 and increase by one. Next thing is to add static method to help create this error inside `/utils/error_codes/ErrorConstruct` class:
+```
+public static Data TCP_CONNECTION_ERROR(String funName, ErrorInfo ei, Interpreter interpreter)
+{
+    String message = "tcp connection error";
+        
+    MyError myError = new MyError(funName, message, ErrorCodes.TCP_CONNECTION_ERROR.getCode(), 
+           null, ei, interpreter);
+        
+    return Data.createErrorData(myError);
+}
+```
