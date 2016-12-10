@@ -204,7 +204,12 @@ private class TcpListenFunction implements IFunction
     }
 }
 ```
-Again we need to fill functions body. For `getName` function we will do same here as for module `getName` function:
+Now we can register this function inside module. To do that go to `createFunctionsAndEvents` function and paste this:
+```
+putFunction(new TcpListenFunction());
+```
+
+Now go back to `TcpListenFunction` class. Again we need to fill functions body. For `getName` function we will do same here as for module `getName` function:
 ```
 @Override
 public String getName()
