@@ -152,6 +152,9 @@ So with this knowledge we can create `tcp.xml` file. It should look like this:
 And that's all on compiler side. Now we will create actual implementation of this functions on interpreter side and write documentation for them.
 
 ## Module and function implementation
+
+### Module
+
 First thing we need to do at interpreter side is to create new class that would extend `Module` abstract class. This class contains two helpful methods: `putFunction` and `putEvent`. We will create our class inside `/pl/rcebula/module/modules` package and named it `TcpModule`. We will also implement all unimplemented methods (that is `getName` and `createFunctionsAndEvents`). After this our class should look like this:
 ```
 public class TcpModule extends Module
@@ -181,6 +184,9 @@ For now we will leave `createFunctionsAndEvents` function as it is and go to `/p
 ```
 putModule(new TcpModule());
 ```
+
+### Function
+
 Now return to our TcpModule class. We will declare first function: `TCP_LISTEN`. To do this we will create private inner class named `TcpListenFunction` that will implement `IFunction` interface. It will look like this:
 ```
 private class TcpListenFunction implements IFunction
