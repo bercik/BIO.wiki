@@ -297,3 +297,21 @@ One more thing you should do is add this error to documentation. To do that go t
 ```
 <tr><td>100</td><td>TCP_CONNECTION_ERROR</td></tr>
 ```
+That is all about creating module and function. Repeat this process for every function in your module. You can see whole code for this module [here] (https://github.com/bercik/BIO/blob/develop/impl/bio/src/pl/rcebula/module/modules/TcpModule.java).
+
+## Create documentation file
+Next thing you need to do is to document your module. To do that go to `/doc/modules` and create new file `tcp.bd`. Inside put this:
+```
+!optional
+
+!name TCP_LISTEN
+!desc Listens on given <i>port</i> for tcp connection.
+!param port (int) 
+!return (int) connection id.
+!error (BAD_PARAMETER_TYPE) If <i>port</i> isn't int
+!error (TCP_CONNECTION_ERROR) If tcp connection failed
+
+```
+First line tells that this module is optional. Than there is blank line. Next is function TCP_LISTEN documentation. After !name write function name. After !desc write function description. After !param write parameter name and in brackets allowed types. After !return write possible returned types (without error). You can also use !alias and !repeat. See other *.bd files for details.
+
+After you create and save *.bd file run `./biodoc.py` script to generate documentation html file. If you want to copy it on server also run `./scp_doc_to_pi.sh` script from `/doc/` catalog.
