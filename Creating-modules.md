@@ -315,3 +315,12 @@ Next thing you need to do is to document your module. To do that go to `/doc/mod
 First line tells that this module is optional. Than there is blank line. Next is function TCP_LISTEN documentation. After !name write function name. After !desc write function description. After !param write parameter name and in brackets allowed types. After !return write possible returned types (without error). You can also use !alias and !repeat. See other *.bd files for details.
 
 After you create and save *.bd file run `./biodoc.py` script to generate documentation html file. If you want to copy it on server also run `./scp_doc_to_pi.sh` script from `/doc/` catalog.
+
+## Tests
+Final thing to do is to test your module. Normally you would go to `/tests/` catalog and create `module_name.biot` file. In this case we need to write client and server programs and run them simultaneously. So we will create catalog `tcp` and inside create two files: `client.bio` and `server.bio`. Content of this files would be:
+client.bio
+```
+```
+server.bio
+```
+```
