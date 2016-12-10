@@ -208,4 +208,54 @@ public String getName()
 ```
 For `call` function we will implement exact behavior of our function. This function take as parameters list of passed parameters, interpreter instance and current call frame instance. Check if given parameters types are proper with `TypeChecker` class (or other classes inside `/utils/type_checker` package). If your function returns new type of error add it to `/utils/error_codes/ErrorCodes` enum and also create helper static function for constructing this errors in `/utils/error_codes/ErrorConstruct`. If your function operates on single datas and collections use `/utils/Collections` class. Try to keep [conversions conventions] (http://rcebula.ovh/bio/doc/#basic-info-conversions) given for BIO language. See other modules implementation for proper details. 
 
-Now we will implement `call` function for `TcpListenFunction` class.
+Now we will implement `call` function for `TcpListenFunction` class. First lines would look like this:
+```
+// parametr: <all>
+Data par = params.get(0);
+            
+// sprawdź czy typu int
+TypeChecker tc = new TypeChecker(par, getName(), 0, par.getErrorInfo(), interpreter, DataType.INT);
+if (tc.isError())
+{
+    return tc.getError();
+}
+            
+// pobierz numer portu
+int port = (int)par.getValue();
+```
+This is standard way to get parameters and check their types. Here we are using `TypeChecker` class to check if first passed parameter is of type int. Then if it is we cast this parameter value to int. If it isn't we are returning proper error.
+
+Next is logic behind creating ServerSocket, accepting connection and adding it to map:
+```
+ try
+ {
+     // sprawdź czy istnieje już w mapie serverSockets
+     // jeżeli nie to dodaj nowy ServerSocket
+     if (!serverSockets.containsKey(port))
+     {
+         serverSockets.put(port, new ServerSocket(port));
+     }
+
+     // oczekuj na połączenie od klienta
+     ServerSocket ss = serverSockets.get(port);
+     Socket socket = ss.accept();
+
+     // dodaj do mapy sockets
+     Data connectionId = Data.createIntData(addSocket(socket));
+
+     // zwróc connection id
+     return connectionId;
+ }
+ catch (IOException ex)
+ {
+     return ErrorConstruct.TCP_CONNECTION_ERROR(getName(), par.getErrorInfo(), interpreter);
+ }
+```
+There are two important things to notice here. First is that you will return Data object. You can create one by calling one of it's many static methods createXxxData (like createIntData here).
+```
+// dodaj do mapy sockets
+Data connectionId = Data.createIntData(addSocket(socket));
+
+// zwróc connection id
+return connectionId;
+```
