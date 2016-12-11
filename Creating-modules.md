@@ -318,9 +318,78 @@ After you create and save *.bd file run `./biodoc.py` script to generate documen
 
 ## Tests
 Final thing to do is to test your module. Normally you would go to `/tests/` catalog and create `module_name.biot` file. In this case we need to write client and server programs and run them simultaneously. So we will create catalog `tcp` and inside create two files: `client.bio` and `server.bio`. Content of this files would be:
+
 client.bio
 ```
+#IMPORT("tcp")
+
+@ connect twice to server, than exchange some data
+def onSTART()
+   AS_LOC(server1, TCP_CONNECT("localhost", 5000))
+   @ try connect for some time
+   AS_LOC(server2, none)
+   FOR
+   (
+      AS_LOC(i, 0),
+      LS(i, 1000),
+      CALL
+      (
+         AS_LOC(server2, TCP_CONNECT("localhost", 5001)),
+         IF(IS_INT(server2), BREAK())
+      ),
+      INC(i)
+   )
+
+   ASSERT_EQ(TCP_RECV_INT(server1), 10)
+   TCP_SEND(server2, true)
+   ASSERT_EQ(TCP_RECV_STRING(server2), "test żółć")
+   ASSERT_EQ(TCP_RECV_FLOAT(server1), 0.55)
+   TCP_SEND(server1, 20)
+
+   TCP_CLOSE(server1)
+   TCP_CLOSE(server2)
+end
 ```
+
 server.bio
 ```
+#IMPORT("tcp")
+
+@ wait for two clients, than exchange some data
+def onSTART()
+   AS_LOC(client1, TCP_LISTEN(5000))
+   AS_LOC(client2, TCP_LISTEN(5001))
+
+   TCP_SEND(client1, 10)
+   ASSERT_EQ(TCP_RECV_BOOL(client2), true)
+   TCP_SEND(client2, "test żółć")
+   TCP_SEND(client1, 0.55)
+   ASSERT_EQ(TCP_RECV_INT(client1), 20)
+
+   TCP_CLOSE(client1)
+   TCP_CLOSE(client2)
+end
+
+```
+
+On server side we are listening for two clients, than exchange some data. On client side we connect to the server twice, and second time we try do this for some time. We will also create bash script to automatically compile and run this two programs. It would look like this:
+```
+#!/bin/bash
+echo "compile client.bio"
+bioc client.bio -o client.cbio
+echo "compile server.bio"
+bioc server.bio -o server.cbio
+
+echo "running server"
+bio server.cbio &
+sleep 1
+echo "running client"
+bio client.cbio &
+```
+Name it `compile_and_run.sh`. If everything is ok you should see this after running it:
+```
+compile client.bio
+compile server.bio
+running server
+running client
 ```
