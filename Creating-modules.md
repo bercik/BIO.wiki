@@ -3,7 +3,7 @@ In this page we will learn how to create your own module for BIO language. We wi
 
 # Quick guide
 1. Create `module_name.xml (tcp.xml)` file inside compiler `/pl/rcebula/res` package with all functions and events definitions.
-2. If you want your module be default, go to `/pl/rcebula/preprocessor/Modules.java` file, jump to line 35 and add your module to defaultModules set: `add(new Module("module_name"));`
+2. If you want your module be default, go to `/pl/rcebula/preprocessor/Modules.java` file in compiler, jump to line 35 and add your module to defaultModules set: `add(new Module("module_name"));`
 3. Create `ModuleNameModule (TcpModule)` class that extends `Module` class. Put it in interpreter `/pl/rcebula/module/modules` package. Implement all required methods.
 4. Register this module inside `/pl/rcebula/module/BuiltinFunctions` class. Go to line 60 in this class and add this line: `putModule(new ModuleNameModule()) (putModule(new TcpModule()))`.
 5. Go back to your module class and create private inner class for every function that you define. This classes must implement `IFunction` interface. So for example for function `TCP_LISTEN` create class like that:
@@ -151,6 +151,9 @@ So with this knowledge we can create `tcp.xml` file. It should look like this:
 </functions>
 ```
 And that's all on compiler side. Now we will create actual implementation of this functions on interpreter side and write documentation for them.
+
+## Making module default
+To make your module default module, go to file `/pl/rcebula/preprocessor/Modules.java` in compiler, jump to line 35 and add this line: `add(new Module("module_name"));`
 
 ## Module and function implementation
 
