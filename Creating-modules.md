@@ -297,10 +297,15 @@ Then when you need to return error of this type, use this static method to creat
 ```
 return ErrorConstruct.TCP_CONNECTION_ERROR(getName(), par.getErrorInfo(), interpreter);
 ```
-One more thing you should do is add this error to documentation. To do that go to `/doc/modules/error_codes.html` and add line with new error like this:
+You should also add this error to documentation. To do that go to `/doc/modules/error_codes.html` and add line with new error like this:
 ```
 <tr><td>100</td><td>TCP_CONNECTION_ERROR</td></tr>
 ```
+And finally go to `/lib/stdlib/errors.biom` file, and add this line:
+```
+#DEFINE(TCP_CONNECTION_ERROR, 100) 
+```
+
 That is all about creating module and function. Repeat this process for every function in your module. You can see whole code for this module [here] (https://github.com/bercik/BIO/blob/develop/impl/bio/src/pl/rcebula/module/modules/TcpModule.java).
 
 ## Create documentation file
