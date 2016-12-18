@@ -1,3 +1,27 @@
+# Table of Contents
+
+&nbsp;1. [Overview](#overview)
+
+&nbsp;2. [Quick guide](#quick-guide)
+
+&nbsp;3. [Detailed explenaition](#detailed-explenaition)
+
+&nbsp;&nbsp;&nbsp;3.1 [Goals](#goals) 
+
+&nbsp;&nbsp;&nbsp;3.2 [Creating functions definitions in xml file](creating-functions-definitions-in-xml-file)
+
+&nbsp;&nbsp;&nbsp;3.3 [Module and function implementation](module-and-function-implementation)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.3.1 [Module](module)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.3.2 [Function](function)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.3.3 [Create own error](create-own-error)
+
+&nbsp;&nbsp;&nbsp;3.4 [Create documentation file](create-documentation-file)
+
+&nbsp;&nbsp;&nbsp;3.5 [Tests](tests)
+
 # Overview
 In this page we will learn how to create your own module for BIO language. We will talk about built-in module, that is one implemented in BIO interpreter.
 
